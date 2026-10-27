@@ -1,6 +1,6 @@
 # Erie launch ad: Meta setup (2026-10-27)
 
-Creatives, each at 4:5 (`*-4x5.png`, feed) and 1:1 (`*-1x1.png`, square placements): **A** `creative.html` dark, four sites full bleed · **B** `creative-b.html` light, three phones · **C** `creative-c.html` light, four sites full bleed. All on the Bicentennial Tower photo. Copy: `COPY.md`. Re-render: `node render.mjs` (`--no-shoot` keeps the tiles). Price on all three: $999 to build, then $33 a month (Tom 10-27).
+Creatives, each at 4:5 (`*-4x5.png`, feed) and 1:1 (`*-1x1.png`, square placements): **A** `creative.html` dark, four sites full bleed · **B** `creative-b.html` light, three phones · **C** `creative-c.html` light, four sites full bleed. All on the Bicentennial Tower photo. Copy: `COPY.md`. Re-render: `node render.mjs` (`--no-shoot` keeps the tiles). Price on all three: $997 to build, then $33 a month (Tom 10-27).
 
 ## Tom's hands (login, account creation, card: Claude never does these)
 1. business.facebook.com, signed in as the account that owns the StrayWebdesign Page. Create a business portfolio named Stray Web Design.
