@@ -2,65 +2,66 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Stray ad: Websites made for Erie businesses</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@800&display=swap" rel="stylesheet">
+<title>Stray ad A: Websites made for Erie businesses, four sites full bleed, dark</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=IBM+Plex+Sans:wght@400;500;600&family=Outfit:wght@800&display=swap" rel="stylesheet">
 <style>
-  /* Stray dark tokens from src/app/globals.css: paper #0e0f12, ink #f4f5f7, secondary #c8ccd4, accent #7aa9ff (8:1 on paper). White ink on the dark ground (Tom 10-27). */
-  :root{--paper:#0e0f12;--ink:#f4f5f7;--ink-2:#c8ccd4;--ink-3:#8a8f98;--accent:#7aa9ff;--card:#ffffff;--card-ink:#111111}
+  /* Stray dark tokens from src/app/globals.css: paper #0e0f12, ink #f4f5f7, secondary #c8ccd4, accent #7aa9ff (8:1 on paper).
+     White ink on the dark ground (Tom 10-27). Background: the Bicentennial Tower at dusk (Envato, Tom 10-27), darkened so the type stays the top layer.
+     Tiles run edge to edge and off the bottom (Tom 10-27: "full bleed"). Bottom-left Andy's, bottom-right the Butch's demo reskinned as a nameless breakfast place. */
+  :root{--paper:#0e0f12;--ink:#f4f5f7;--ink-2:#c8ccd4;--ink-3:#8a8f98;--accent:#7aa9ff}
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1080px;height:1350px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  .ad{position:relative;width:1080px;height:1350px;padding:64px;display:flex;flex-direction:column}
-  .glow{position:absolute;right:-220px;top:-260px;width:760px;height:760px;border-radius:50%;background:radial-gradient(closest-side,rgba(122,169,255,.22),rgba(122,169,255,0));pointer-events:none}
+  .ad{position:relative;width:1080px;height:1350px;display:flex;flex-direction:column}
+  .sky{position:absolute;left:0;top:0;width:1080px;height:660px;background:url(tiles/bg-tower.jpg) 62% 38%/cover no-repeat}
+  .sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,15,18,.94) 0,rgba(14,15,18,.84) 42%,rgba(14,15,18,.35) 78%,rgba(14,15,18,.15) 100%),linear-gradient(180deg,rgba(14,15,18,.1) 0,rgba(14,15,18,0) 40%,var(--paper) 100%)}
+  .top{position:relative;z-index:2;padding:60px 64px 0}
   .eyebrow{display:flex;align-items:center;gap:14px;font-size:20px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
   .eyebrow::before{content:"";width:44px;height:3px;background:var(--accent);border-radius:2px}
-  h1{margin-top:22px;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:90px;line-height:.98;letter-spacing:-.015em;color:var(--ink)}
-  h1 em{font-style:italic;color:var(--accent)}
-  .sub{margin-top:20px;max-width:920px;font-size:27px;line-height:1.35;color:var(--ink-2)}
-  .tiles{margin-top:30px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
-  .tile{background:var(--card);border-radius:16px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45)}
-  .bar{height:26px;background:#e9eaee;display:flex;align-items:center;gap:6px;padding:0 12px}
-  .bar i{width:8px;height:8px;border-radius:50%;background:#c3c6cf}
-  .shot{display:block;width:100%;height:236px;object-fit:cover;object-position:top}
-  .cap{display:flex;justify-content:space-between;align-items:baseline;padding:11px 16px 13px;font-size:19px;color:var(--card-ink)}
-  .cap b{font-weight:600}
-  .cap span{color:#6b6f78;font-size:17px}
-  .promise{margin-top:26px;font-size:22px;line-height:1.3;color:var(--ink-2)}
-  .promise b{color:var(--ink);font-weight:600}
-  .foot{margin-top:26px;display:flex;justify-content:space-between;align-items:flex-end}
-  .brand{font-family:"Outfit",sans-serif;font-weight:800;font-size:34px;letter-spacing:-.01em;color:var(--ink);line-height:1}
-  .brand small{display:block;margin-top:8px;font-family:"IBM Plex Sans",sans-serif;font-weight:500;font-size:19px;letter-spacing:.02em;color:var(--accent)}
-  .price{text-align:right}
-  .price small{display:block;font-size:20px;color:var(--ink-3);margin-bottom:4px}
-  .price strong{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:64px;line-height:1;color:var(--ink)}
-  .price span{display:block;margin-top:6px;font-size:20px;color:var(--ink-2)}
+  h1{margin-top:20px;max-width:760px;font-family:"Schibsted Grotesk",sans-serif;font-weight:700;font-size:84px;line-height:1.02;letter-spacing:-.03em;color:var(--ink)}
+  h1 em{font-style:normal;color:var(--accent)}
+  .sub{margin-top:20px;max-width:640px;font-size:27px;line-height:1.38;color:var(--ink-2)}
+  .row{margin-top:26px;display:flex;justify-content:space-between;align-items:flex-end}
+  .price{display:flex;align-items:baseline;gap:14px}
+  .price strong{font-family:"Schibsted Grotesk",sans-serif;font-weight:700;font-size:56px;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+  .price span{font-size:22px;color:var(--ink-2)}
+  .brand{text-align:right;font-family:"Outfit",sans-serif;font-weight:800;font-size:26px;color:var(--ink);line-height:1.1}
+  .brand small{display:block;margin-top:5px;font-family:"IBM Plex Sans",sans-serif;font-weight:500;font-size:17px;letter-spacing:.02em;color:var(--accent)}
+  .promise{margin-top:14px;max-width:760px;font-size:20px;line-height:1.3;color:var(--ink-3)}
+  .promise b{color:var(--ink-2);font-weight:600}
+  .grid{position:relative;z-index:2;margin-top:30px;flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px}
+  .tile{position:relative;overflow:hidden;background:#fff}
+  .tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+  .tile .name{position:absolute;left:18px;bottom:18px;padding:9px 14px 10px;border-radius:999px;background:rgba(14,15,18,.86);color:var(--ink);font-size:17px;font-weight:600;line-height:1}
+  .tile .name span{font-weight:400;color:var(--ink-2)}
   /* 1:1 variant */
   body.sq,body.sq .ad{height:1080px}
-  body.sq .ad{padding:56px 64px}
-  body.sq h1{font-size:78px;margin-top:16px}
+  body.sq .sky{height:560px}
+  body.sq .top{padding-top:48px}
+  body.sq h1{font-size:70px;margin-top:14px}
   body.sq .sub{display:none}
-  body.sq .tiles{margin-top:28px;gap:18px}
-  body.sq .shot{height:196px}
-  body.sq .cap{padding:9px 14px 11px;font-size:17px}
-  body.sq .promise{margin-top:22px;font-size:21px}
-  body.sq .price strong{font-size:60px}
+  body.sq .row{margin-top:18px}
+  body.sq .promise{display:none}
+  body.sq .grid{margin-top:24px}
 </style>
 </head>
 <body>
 <div class="ad">
-  <div class="glow"></div>
-  <div class="eyebrow">Erie, Pennsylvania</div>
-  <h1>Websites made for <em>Erie</em> businesses.</h1>
-  <p class="sub">Phone-friendly sites for restaurants, shops and trades. One person in Erie builds it. You see your home page for free before you pay.</p>
-  <div class="tiles">
-    <div class="tile"><div class="bar"><i></i><i></i><i></i></div><img class="shot" src="tiles/seacave.png" alt=""><div class="cap"><b>Sea Cave</b><span>Fish store, East 14th</span></div></div>
-    <div class="tile"><div class="bar"><i></i><i></i><i></i></div><img class="shot" src="tiles/piff.png" alt=""><div class="cap"><b>Presque Isle Fish &amp; Farm</b><span>Fishery</span></div></div>
-    <div class="tile"><div class="bar"><i></i><i></i><i></i></div><img class="shot" src="tiles/butchs.png" alt=""><div class="cap"><b>Butch's Place</b><span>Preview we built</span></div></div>
-    <div class="tile"><div class="bar"><i></i><i></i><i></i></div><img class="shot" src="tiles/elcanelo.png" alt=""><div class="cap"><b>El Canelo</b><span>Preview we built</span></div></div>
+  <div class="sky"></div>
+  <div class="top">
+    <div class="eyebrow">Erie, Pennsylvania</div>
+    <h1>Websites made for <em>Erie</em> businesses.</h1>
+    <p class="sub">Phone-friendly sites for restaurants, shops and trades. One person in Erie builds it. You see your home page for free before you pay.</p>
+    <div class="row">
+      <div class="price"><strong>$750</strong><span>to build, then $20 a month</span></div>
+      <div class="brand">Stray Web Design<small>straywebdesign.co</small></div>
+    </div>
+    <p class="promise"><b>Love It or Leave It.</b> Ninety days after your site goes live, if it did not work for you, every dollar comes back.</p>
   </div>
-  <p class="promise"><b>Love It or Leave It.</b> Ninety days after your site goes live, if it did not work for you, every dollar comes back.</p>
-  <div class="foot">
-    <div class="brand">Stray Web Design<small>straywebdesign.co</small></div>
-    <div class="price"><small>Sites from</small><strong>$500</strong><span>then $10 a month</span></div>
+  <div class="grid">
+    <div class="tile"><img src="tiles/seacave.png" alt=""><div class="name">Sea Cave <span>· fish store</span></div></div>
+    <div class="tile"><img src="tiles/piff.png" alt=""><div class="name">Presque Isle Fish &amp; Farm</div></div>
+    <div class="tile"><img src="tiles/andys.png" alt=""><div class="name">Andy's Pub</div></div>
+    <div class="tile"><img src="tiles/demo-breakfast.png" alt=""><div class="name">Demo <span>· breakfast place</span></div></div>
   </div>
 </div>
 </body>

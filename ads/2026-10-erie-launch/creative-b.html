@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stray ad B: Websites for Erie businesses, three phones full bleed</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* Stray light tokens from src/app/globals.css: paper #f7f7f7, ink #111111, ink-2 #56565a, accent #2563EB.
+     Three phones, oversized, running off the bottom and the sides (Tom 10-27: "don't copy the format exactly, full bleed"). */
+  :root{--paper:#f7f7f7;--ink:#111111;--ink-2:#56565a;--accent:#2563EB;--table:#e9e6df;--bezel:#1b1b1f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;overflow:hidden;background:radial-gradient(900px 700px at 8% 0%,#dbe7fd 0%,rgba(219,231,253,0) 70%),radial-gradient(800px 600px at 100% 30%,#f3e9dc 0%,rgba(243,233,220,0) 70%),var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .ad{position:relative;width:1080px;height:1350px;overflow:hidden}
+  .sky{position:absolute;left:0;top:0;width:1080px;height:640px;background:url(tiles/bg-tower.jpg) 62% 38%/cover no-repeat}
+  .sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,247,247,.97) 0,rgba(247,247,247,.9) 40%,rgba(247,247,247,.3) 78%,rgba(247,247,247,.05) 100%),linear-gradient(180deg,rgba(247,247,247,0) 70%,var(--paper) 100%)}
+  .top{position:relative;z-index:2;padding:64px 64px 0}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:21px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+  h1{margin-top:20px;max-width:800px;font-family:"Schibsted Grotesk",sans-serif;font-weight:700;font-size:86px;line-height:1.02;letter-spacing:-.025em;color:var(--ink)}
+  .sub{margin-top:20px;max-width:640px;font-size:28px;line-height:1.38;color:var(--ink-2)}
+  .sub b{color:var(--ink);font-weight:600}
+  .table{position:absolute;left:0;right:0;bottom:0;top:600px;background:linear-gradient(180deg,rgba(233,230,223,0) 0,#dfe6f2 140px,#cfd9ea 100%)}
+  .phones{position:absolute;left:-40px;right:-40px;top:70px;display:flex;justify-content:center;gap:28px}
+  .phone{flex:0 0 372px;height:780px;padding:13px;border-radius:52px;background:var(--bezel);box-shadow:0 40px 70px rgba(20,18,14,.3),0 8px 18px rgba(20,18,14,.18)}
+  .phone img{display:block;width:346px;height:754px;border-radius:40px;object-fit:cover;object-position:top;background:#fff}
+  .phone:nth-child(2){transform:translateY(-40px)}
+  .foot{position:absolute;z-index:3;left:64px;right:64px;top:520px;display:flex;justify-content:space-between;gap:40px;font-size:21px;color:var(--ink-2)}
+  .foot b{color:var(--ink);font-weight:600}
+  .foot .site{font-family:"JetBrains Mono",monospace;font-weight:500;letter-spacing:.06em;color:var(--accent)}
+  /* 1:1 variant */
+  body.sq,body.sq .ad{height:1080px}
+  body.sq .top{padding-top:48px}
+  body.sq h1{font-size:70px;margin-top:14px}
+  body.sq .sub{font-size:25px;margin-top:14px}
+  body.sq .foot{top:430px}
+  body.sq .table{top:500px}
+  body.sq .phones{top:56px;gap:22px}
+  body.sq .phone{flex-basis:330px;height:700px}
+  body.sq .phone img{width:304px;height:674px}
+</style>
+</head>
+<body>
+<div class="ad">
+  <div class="sky"></div>
+  <div class="top">
+    <div class="eyebrow">Stray Web Design · Erie, PA</div>
+    <h1>Websites for Erie businesses. $750.</h1>
+    <p class="sub">Made for your trade. You see your home page for free before you pay. One person in Erie builds it and keeps it up to date, <b>$20 a month</b>.</p>
+  </div>
+  <div class="foot">
+    <div><b>Love It or Leave It.</b> Ninety days after launch, if it did not work, every dollar back.</div>
+    <div class="site">straywebdesign.co</div>
+  </div>
+  <div class="table">
+    <div class="phones">
+      <div class="phone"><img src="tiles/phone-seacave.png" alt=""></div>
+      <div class="phone"><img src="tiles/phone-andys.png" alt=""></div>
+      <div class="phone"><img src="tiles/phone-piff.png" alt=""></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

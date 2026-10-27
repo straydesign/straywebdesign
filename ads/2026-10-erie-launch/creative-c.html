@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Stray ad C: Websites for Erie businesses, four sites full bleed, Bicentennial Tower</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  /* Stray light tokens from src/app/globals.css: paper #f7f7f7, ink #111111, ink-2 #56565a, accent #2563EB.
+     Background: the Bicentennial Tower at dusk (Envato, Tom 10-27), washed to paper on the left so the type stays the top layer.
+     Four sites run edge to edge and off the bottom (Tom 10-27: "full bleed"). Bottom-left Andy's, bottom-right the Butch's demo reskinned as a nameless breakfast place. */
+  :root{--paper:#f7f7f7;--ink:#111111;--ink-2:#56565a;--accent:#2563EB}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;overflow:hidden;background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .ad{position:relative;width:1080px;height:1350px;display:flex;flex-direction:column}
+  .sky{position:absolute;left:0;top:0;width:1080px;height:640px;background:url(tiles/bg-tower.jpg) 62% 38%/cover no-repeat}
+  .sky::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(247,247,247,.97) 0,rgba(247,247,247,.9) 40%,rgba(247,247,247,.3) 78%,rgba(247,247,247,.05) 100%),linear-gradient(180deg,rgba(247,247,247,0) 70%,var(--paper) 100%)}
+  .top{position:relative;z-index:2;padding:64px 64px 0}
+  .eyebrow{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:21px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+  h1{margin-top:20px;max-width:760px;font-family:"Schibsted Grotesk",sans-serif;font-weight:700;font-size:84px;line-height:1.02;letter-spacing:-.03em;color:var(--ink)}
+  .sub{margin-top:20px;max-width:640px;font-size:27px;line-height:1.38;color:var(--ink-2)}
+  .row{margin-top:24px;display:flex;align-items:baseline;gap:14px}
+  .row strong{font-family:"Schibsted Grotesk",sans-serif;font-weight:700;font-size:56px;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+  .row span{font-size:22px;color:var(--ink-2)}
+  .promise{margin-top:14px;max-width:760px;font-size:20px;line-height:1.3;color:var(--ink-2)}
+  .promise b{color:var(--ink);font-weight:600}
+  .site{position:absolute;right:64px;top:64px;z-index:2;font-family:"JetBrains Mono",monospace;font-weight:500;font-size:19px;letter-spacing:.06em;color:var(--accent)}
+  .grid{position:relative;z-index:2;margin-top:30px;flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px}
+  .tile{position:relative;overflow:hidden;background:#fff;box-shadow:0 -10px 30px rgba(17,17,17,.08)}
+  .tile img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+  .tile .name{position:absolute;left:18px;bottom:18px;padding:9px 14px 10px;border-radius:999px;background:rgba(17,17,17,.86);color:#fff;font-size:17px;font-weight:600;line-height:1}
+  .tile .name span{font-weight:400;color:#c8ccd4}
+  /* 1:1 variant */
+  body.sq,body.sq .ad{height:1080px}
+  body.sq .sky{height:560px}
+  body.sq .top{padding-top:48px}
+  body.sq h1{font-size:70px;margin-top:14px}
+  body.sq .sub{display:none}
+  body.sq .row{margin-top:18px}
+  body.sq .promise{display:none}
+  body.sq .grid{margin-top:24px}
+</style>
+</head>
+<body>
+<div class="ad">
+  <div class="sky"></div>
+  <div class="site">straywebdesign.co</div>
+  <div class="top">
+    <div class="eyebrow">Stray Web Design · Erie, PA</div>
+    <h1>Websites made for Erie businesses.</h1>
+    <p class="sub">Phone-friendly sites for restaurants, shops and trades. One person in Erie builds it. You see your home page for free before you pay.</p>
+    <div class="row"><strong>$750</strong><span>to build, then $20 a month</span></div>
+    <p class="promise"><b>Love It or Leave It.</b> Ninety days after your site goes live, if it did not work for you, every dollar comes back.</p>
+  </div>
+  <div class="grid">
+    <div class="tile"><img src="tiles/seacave.png" alt=""><div class="name">Sea Cave <span>· fish store</span></div></div>
+    <div class="tile"><img src="tiles/piff.png" alt=""><div class="name">Presque Isle Fish &amp; Farm</div></div>
+    <div class="tile"><img src="tiles/andys.png" alt=""><div class="name">Andy's Pub</div></div>
+    <div class="tile"><img src="tiles/demo-breakfast.png" alt=""><div class="name">Demo <span>· breakfast place</span></div></div>
+  </div>
+</div>
+</body>
+</html>
