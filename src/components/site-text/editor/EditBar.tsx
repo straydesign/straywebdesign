@@ -28,7 +28,8 @@ function statusLine(count: number, status: SaveStatus): { text: string; tone: st
 /**
  * The bar pinned to the bottom of the public page while the owner edits.
  * Painted from the site's own tokens, so it is light or dark with the OS like
- * the page under it. One row on a desktop. Between 640 and 1024 the status
+ * the page under it. One row on a desktop, with the status line right beside
+ * the buttons it reports on. Between 640 and 1024 the status
  * line takes a row of its own under the controls, so it is never squeezed
  * into a narrow column. Three rows on a phone. Every control is at least
  * 44px tall.
@@ -88,7 +89,7 @@ export function EditBar({
         <p
           role="status"
           data-st-status={status.kind}
-          className={`min-w-0 basis-full text-[14px] font-medium leading-snug sm:order-last lg:order-none lg:flex-1 lg:basis-0 ${line.tone}`}
+          className={`min-w-0 basis-full text-[14px] font-medium leading-snug sm:order-last lg:order-none lg:flex-1 lg:basis-0 lg:text-right ${line.tone}`}
         >
           {line.text}
         </p>
