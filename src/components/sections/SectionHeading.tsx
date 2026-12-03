@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import TextCard from '@/components/ui/TextCard';
 
 // Shared section header — small mono kicker over a calm display heading.
@@ -6,8 +7,8 @@ export default function SectionHeading({
   title,
   className = '',
 }: {
-  kicker: string;
-  title: string;
+  kicker: ReactNode;
+  title: ReactNode;
   className?: string;
 }) {
   return (

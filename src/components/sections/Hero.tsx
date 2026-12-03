@@ -4,6 +4,7 @@ import Link from 'next/link';
 import AnimateIn from '@/components/ui/AnimateIn';
 import SiteStack from '@/components/ui/SiteStack';
 import { PHONE_SMS, PHONE_TEL, SITE } from '@/lib/constants';
+import { T } from '@/components/site-text/SiteTextProvider';
 
 /**
  * Hero — the headline names who the work is for, and the four sites underneath
@@ -30,14 +31,14 @@ export default function Hero() {
       <div className="mx-auto max-w-4xl px-5 md:px-8">
         <AnimateIn>
           <h1 className="text-balance font-display text-[clamp(2.2rem,5.6vw,4rem)] font-bold leading-[1.04] tracking-[-0.02em] text-text-primary">
-            I build your site.{' '}
-            <span className="text-accent sm:block">You keep doing what you do best.</span>
+            <T k="home.hero.h1.1" />{' '}
+            <span className="text-accent sm:block"><T k="home.hero.h1.2" /></span>
           </h1>
           <p className="mt-5 max-w-xl font-body text-lg leading-relaxed text-text-secondary">
-            I answer my own phone. You see a first version in about a week.
+            <T k="home.hero.sub" />
           </p>
           <p className="mt-2 max-w-xl font-body text-base leading-relaxed text-text-tertiary">
-            Here&rsquo;s a few I built. Click one to explore.
+            <T k="home.hero.note" />
           </p>
         </AnimateIn>
 
@@ -60,7 +61,7 @@ export default function Hero() {
               href="#start"
               className="inline-flex items-center justify-center bg-accent px-8 py-4 font-display text-base font-semibold text-accent-ink transition-colors hover:bg-accent/90 sm:px-10 sm:py-4.5 sm:text-lg"
             >
-              Pick a time
+              <T k="home.hero.cta" />
             </Link>
             {/* Call and text sit side by side because plenty of people will
                 not ring a stranger but will send four words. The number is the
@@ -79,7 +80,7 @@ export default function Hero() {
                 href={PHONE_SMS}
                 className="-my-2.5 inline-flex min-h-11 w-fit items-center font-mono text-[13px] text-text-tertiary underline underline-offset-4 transition-colors hover:text-accent"
               >
-                or text me
+                <T k="home.hero.text" />
               </a>
             </div>
           </div>

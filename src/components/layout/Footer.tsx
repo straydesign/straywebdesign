@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PHONE_SMS, PHONE_TEL, SITE } from '@/lib/constants';
 import StrayLogo from '@/components/ui/StrayLogo';
+import { T } from '@/components/site-text/SiteTextProvider';
 
 /**
  * The footer of a landing page has one job: not be a set of exits.
@@ -38,7 +39,7 @@ export default function Footer() {
               href={PHONE_SMS}
               className="font-body text-sm text-text-secondary underline underline-offset-4 transition-colors hover:text-text-primary"
             >
-              Text me
+              <T k="footer.text" />
             </a>
             <a
               href={`mailto:${SITE.email}`}
@@ -50,7 +51,7 @@ export default function Footer() {
               href="/book"
               className="font-body text-sm text-text-secondary underline underline-offset-4 transition-colors hover:text-text-primary"
             >
-              Pick a time
+              <T k="footer.book" />
             </Link>
           </div>
         </div>
@@ -59,14 +60,14 @@ export default function Footer() {
           <div className="flex items-center gap-3">
             <StrayLogo color="#a1a1aa" width={32} height={16} />
             <p className="font-mono text-sm text-text-tertiary">
-              &copy; {year} {SITE.name}
+              &copy; {year} <T k="footer.name" />
             </p>
           </div>
           <Link
             href="/privacy"
             className="font-mono text-xs text-text-tertiary transition-colors hover:text-text-secondary"
           >
-            Privacy Policy
+            <T k="footer.privacy" />
           </Link>
         </div>
       </div>

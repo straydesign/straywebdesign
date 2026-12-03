@@ -2,6 +2,7 @@ import Image from "next/image";
 import AnimateIn from "@/components/ui/AnimateIn";
 import TextCard from "@/components/ui/TextCard";
 import SectionHeading from "@/components/sections/SectionHeading";
+import { T } from "@/components/site-text/SiteTextProvider";
 
 /**
  * About — moved to the TOP 2026-09-17 on Tom's call: "the picture of me and
@@ -23,8 +24,8 @@ export default function About() {
     >
       <div className="mx-auto max-w-5xl px-5 md:px-8">
         <SectionHeading
-          kicker="Who's behind it"
-          title="ABOUT"
+          kicker={<T k="home.about.kicker" />}
+          title={<T k="home.about.title" />}
           className="mb-10 md:mb-14"
         />
         <AnimateIn>
@@ -40,12 +41,10 @@ export default function About() {
               />
             </div>
             <p className="mt-7 font-display text-[clamp(1.8rem,3.6vw,2.6rem)] leading-[1.06] tracking-tight text-text-primary">
-              I&apos;m Tom.
+              <T k="home.about.name" />
             </p>
             <p className="mt-5 max-w-md font-body text-lg leading-relaxed text-text-secondary">
-              I build websites for people who have spent years getting good at
-              one thing. We start with a call where you do most of the talking,
-              and I build from what you tell me.
+              <T k="home.about.body" />
             </p>
           </TextCard>
         </AnimateIn>

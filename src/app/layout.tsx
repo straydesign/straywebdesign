@@ -4,6 +4,9 @@ import { JetBrains_Mono, Schibsted_Grotesk, Hanken_Grotesk, Instrument_Serif, IB
 import ClientShell from '@/components/layout/ClientShell';
 import './globals.css';
 import SectionKeyboardNav from '@/components/layout/SectionKeyboardNav';
+import { getSiteText } from '@/lib/site-text/store';
+import { SiteTextProvider } from '@/components/site-text/SiteTextProvider';
+import { SiteTextEditorMount } from '@/components/site-text/SiteTextEditorMount';
 
 // Mono — kept only as a structural accent: wordmark, // labels, captions.
 const jetbrains = JetBrains_Mono({
@@ -223,11 +226,15 @@ const personSchema = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Saved wording for every <T> on the page. Cached and tagged (`site-text`),
+  // so the pages stay static and a save is what refreshes them.
+  const siteText = await getSiteText();
+
   return (
     <html
       lang="en"
@@ -266,9 +273,15 @@ export default function RootLayout({
           adsId={process.env.NEXT_PUBLIC_GOOGLE_ADS_ID}
           metaPixelId={process.env.NEXT_PUBLIC_META_PIXEL_ID}
         />
-        <ClientShell>
-          {children}
-        </ClientShell>
+        <SiteTextProvider saved={siteText}>
+          <ClientShell>
+            {children}
+          </ClientShell>
+          {/* Renders nothing for a visitor. Loads the wording editor only in
+              a browser that carries the edit flag, and only shows it once the
+              server confirms the owner. See SiteTextEditorMount. */}
+          <SiteTextEditorMount />
+        </SiteTextProvider>
       </body>
     </html>
   );

@@ -2,6 +2,7 @@
 
 import AnimateIn from '@/components/ui/AnimateIn';
 import BookingWizard from '@/components/booking/BookingWizard';
+import { T } from '@/components/site-text/SiteTextProvider';
 
 /**
  * Start — contact details, then a time.
@@ -33,7 +34,7 @@ export default function Start() {
             className="mb-4 text-[15px] italic md:text-base"
             style={{ color: 'var(--ink-2)', fontFamily: 'var(--font-display)' }}
           >
-            Leave your details and pick a time
+            <T k="home.start.kicker" />
           </p>
           <h2
             className="mb-4 font-black leading-none tracking-wide"
@@ -43,11 +44,10 @@ export default function Start() {
               fontSize: 'clamp(1.6rem, 3.4vw, 2.5rem)',
             }}
           >
-            GET IN TOUCH
+            <T k="home.start.title" />
           </h2>
           <p className="font-body text-base leading-relaxed" style={{ color: 'var(--ink-2)' }}>
-            Thirty minutes on the phone. You get a plan for what the site should
-            do whether you hire me or not.
+            <T k="home.start.body" />
           </p>
         </AnimateIn>
 

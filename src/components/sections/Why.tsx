@@ -1,5 +1,6 @@
 import AnimateIn from '@/components/ui/AnimateIn';
 import SectionHeading from '@/components/sections/SectionHeading';
+import { T } from '@/components/site-text/SiteTextProvider';
 
 /**
  * Why — what working with me is like.
@@ -18,28 +19,15 @@ import SectionHeading from '@/components/sections/SectionHeading';
  * FAQ gives: traffic and time on page move whether or not anybody buys.
  */
 
+/* The words live in lib/site-text/registry.ts (home.why.1 to home.why.5), so
+   they can be changed in place on the page. */
 const REASONS = [
-  {
-    title: 'You call me, and I answer',
-    body: 'The number on this page is my own phone. Call or text it, before we start or a year after launch.',
-  },
-  {
-    title: 'I listen first',
-    body: 'The first call is you talking about your business and the people who come to you. The site is built from your answers.',
-  },
-  {
-    title: 'You know when things happen',
-    body: 'You see a first version about a week after your photos reach me. Nothing goes live until you say go.',
-  },
-  {
-    title: 'The price is on the page',
-    body: '$500 to $3,000 to build, and $20 to $100 a month to run it. Tell me what you run and you get your number the same day.',
-  },
-  {
-    title: 'Plain words, one step at a time',
-    body: 'I explain each change without the jargon. After launch I show you how the editor works, one step at a time.',
-  },
-];
+  { title: 'home.why.1.title', body: 'home.why.1.body' },
+  { title: 'home.why.2.title', body: 'home.why.2.body' },
+  { title: 'home.why.3.title', body: 'home.why.3.body' },
+  { title: 'home.why.4.title', body: 'home.why.4.body' },
+  { title: 'home.why.5.title', body: 'home.why.5.body' },
+] as const;
 
 export default function Why() {
   return (
@@ -49,17 +37,21 @@ export default function Why() {
       aria-label="How I work"
     >
       <div className="mx-auto max-w-5xl px-5 md:px-8">
-        <SectionHeading kicker="What working with me is like" title="HOW I WORK" className="mb-2" />
+        <SectionHeading
+          kicker={<T k="home.why.kicker" />}
+          title={<T k="home.why.title" />}
+          className="mb-2"
+        />
 
         <ul className="mt-12 grid gap-10 md:mt-16 md:grid-cols-2 md:gap-x-12 md:gap-y-12">
           {REASONS.map((reason, i) => (
             <li key={reason.title}>
               <AnimateIn delay={i * 0.05}>
                 <h3 className="font-display text-xl font-semibold leading-snug tracking-tight text-text-primary md:text-2xl">
-                  {reason.title}
+                  <T k={reason.title} />
                 </h3>
                 <p className="mt-3 font-body text-[15px] leading-relaxed text-text-secondary md:text-base">
-                  {reason.body}
+                  <T k={reason.body} />
                 </p>
               </AnimateIn>
             </li>
@@ -68,8 +60,7 @@ export default function Why() {
 
         <AnimateIn delay={0.2}>
           <p className="mt-14 max-w-2xl border-l-2 border-accent pl-6 font-body text-lg leading-relaxed text-text-primary md:mt-16">
-            Then I show you how it went, with numbers, over the months after
-            you go live. I count calls and new customers.
+            <T k="home.why.closing" />
           </p>
         </AnimateIn>
       </div>
