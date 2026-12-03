@@ -82,7 +82,9 @@ export function useSpotChips({
         const inHost = hostOf(el) !== null;
         if (!editing && !inHost && !changed) return;
         if (!editing && !showAll && el !== hovered.current) return;
-        if (!isShowing(el)) return;
+        // The spot being typed in keeps its row even with every letter
+        // deleted, when it has no width left to test.
+        if (!editing && !isShowing(el)) return;
         const r = el.getBoundingClientRect();
         next.push({
           el,
@@ -102,23 +104,30 @@ export function useSpotChips({
     const schedule = () => {
       if (!frame) frame = window.requestAnimationFrame(measure);
     };
-    const onPointerOver = (e: PointerEvent) => {
-      const spot = spotAt(e.target);
-      if (spot && spot !== hovered.current) {
-        hovered.current = spot;
-        schedule();
-      }
+    const setHovered = (spot: HTMLElement | null) => {
+      if (spot === hovered.current) return;
+      hovered.current = spot;
+      schedule();
     };
+    const onPointerOver = (e: PointerEvent) => {
+      // Moving from the words onto their own chip keeps the chip there.
+      if (e.target instanceof Element && e.target.closest(CHROME_SELECTOR)) return;
+      setHovered(spotAt(e.target));
+    };
+    // The pointer left the window: nothing is under it any more.
+    const onPointerLeave = () => setHovered(null);
 
     window.addEventListener("scroll", schedule, { capture: true, passive: true });
     window.addEventListener("resize", schedule);
     window.addEventListener("pointerover", onPointerOver, true);
+    document.documentElement.addEventListener("pointerleave", onPointerLeave);
     const tick = window.setInterval(schedule, 400);
     schedule();
     return () => {
       window.removeEventListener("scroll", schedule, true);
       window.removeEventListener("resize", schedule);
       window.removeEventListener("pointerover", onPointerOver, true);
+      document.documentElement.removeEventListener("pointerleave", onPointerLeave);
       window.clearInterval(tick);
       if (frame) window.cancelAnimationFrame(frame);
     };

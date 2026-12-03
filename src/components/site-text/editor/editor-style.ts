@@ -34,5 +34,6 @@ html[data-st-edit] [data-text-key][contenteditable] {
   user-select: text;
 }
 html[data-st-edit] summary:has([contenteditable]) { -webkit-user-drag: none; }
+html[data-st-edit] [data-text-key][contenteditable]:empty { display: inline-block; min-width: 0.6em; }
 html[data-st-edit] [data-text-key][contenteditable]:empty::before { content: "\\200b"; }
 `;
