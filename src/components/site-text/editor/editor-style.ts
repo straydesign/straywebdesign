@@ -18,7 +18,11 @@ html[data-st-edit] [data-text-key] { border-radius: 3px; outline-offset: 3px; }
 html[data-st-edit] [data-text-key]:not(:is(a[href], button, [role="button"], summary, label) [data-text-key]) { cursor: text; }
 html[data-st-edit] [data-text-key]:hover,
 html[data-st-spots] [data-text-key] { outline: 2px dashed var(--accent); }
-html[data-st-edit] [data-text-key][data-st-changed] { outline: 2px dashed var(--st-changed); }
+/* A spot that differs from the original is marked in a second colour, but
+   only where a plain spot would be marked too: with the switch off the page
+   looks the way a visitor gets it. */
+html[data-st-edit] [data-text-key][data-st-changed]:hover,
+html[data-st-spots] [data-text-key][data-st-changed] { outline: 2px dashed var(--st-changed); }
 /* Words in a link or button are not editable: no mark at all. Keep this
    after the two outline rules above; it wins on specificity and order. */
 html[data-st-edit] :is(a[href], button, [role="button"]) [data-text-key] { outline: none; }
