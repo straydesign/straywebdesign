@@ -75,3 +75,6 @@ qa/process-3d/frames/
 qa/process-3d/poses/
 qa/editor-3d/frames/
 qa/editor-3d/poses/
+
+# site wording saved by the in-place editor when no KV is configured (local runs)
+/.data/
