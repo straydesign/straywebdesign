@@ -89,7 +89,7 @@ export function EditBar({
         <p
           role="status"
           data-st-status={status.kind}
-          className={`min-w-0 basis-full text-[14px] font-medium leading-snug sm:order-last lg:order-none lg:flex-1 lg:basis-0 lg:text-right ${line.tone}`}
+          className={`min-w-0 basis-full text-[14px] font-medium leading-snug sm:order-last lg:order-none lg:mr-6 lg:flex-1 lg:basis-0 lg:text-right ${line.tone}`}
         >
           {line.text}
         </p>
