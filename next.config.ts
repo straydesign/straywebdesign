@@ -49,6 +49,11 @@ const nextConfig: NextConfig = {
 
       gone('/photography'),
 
+      /* Short link to the DoorDash case study deck, which lives on the share
+         host (Tom 2026-12-15, for the LinkedIn post). Temporary on purpose, so
+         the destination can change without browsers holding on to it. */
+      { source: '/doordash', destination: 'https://share.straywebdesign.co/doordash/', permanent: false },
+
       /* /not-a-fit was the survey's disqualifier landing. The survey came off
          on Tom's call 2026-09-17, which left the page reachable by nothing,
          and it was deleted in the 2026-09-22 reposition. It was noindex all
